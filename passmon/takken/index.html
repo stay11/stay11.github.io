@@ -46,7 +46,7 @@ footer a{color:var(--sub)}
 // 開いた端末に合わせてストアへ送る（YouTube の説明欄などに貼る1本のリンク用）。
 // Android 版を Google Play で公開したら ANDROID_READY を true にする。
 (function () {
-  var ANDROID_READY = false;
+  var ANDROID_READY = true;
   var ua = navigator.userAgent || "";
   var isAndroid = /Android/.test(ua);
   // iPadOS は Mac と名乗るので、タッチのある Mac も iPad とみなす（Android を先に判定する）
