@@ -33,6 +33,84 @@ CATEGORIES = [
 ]
 
 
+# 1つのアプリに入っている資格・分野。一覧の名前の下に出し、検索にもかける。
+#   「出す」＝カードに見せる名前 ／「検索だけ」＝略称・読み・昔の名前など、見せないが検索で見つかる言葉
+# 公開中のバージョンに入っているものだけを書く。次のバージョンで増える資格は ADDED に書いておくと、
+# App Store のアプリ名にその言葉が入った日から自動で足される。
+INCLUDED = {
+    1609821660: (["ITパスポート", "基本情報技術者", "情報セキュリティマネジメント", "応用情報技術者（午前）", "高度試験 午前Ⅰ",
+                  "情報処理安全確保支援士", "ネットワークスペシャリスト", "データベーススペシャリスト", "プロジェクトマネージャ",
+                  "システムアーキテクト", "システム監査技術者", "エンベデッドシステムスペシャリスト", "ITストラテジスト", "ITサービスマネージャ"],
+                 "アイパス iパス IPA FE AP SG SC NW DB PM SA AU ES ST SM セキスペ 情報処理技術者試験 応用情報 基本情報 情報セキュリティ 高度試験 午前2 午前1 じょうほうしょり"),
+    1609748443: (["第三種冷凍機械責任者", "2級ボイラー技士", "危険物取扱者 乙種第4類・甲種・丙種", "第二種電気工事士・第一種電気工事士（学科）",
+                  "電験三種", "ビル管理士", "エネルギー管理士 課目I", "消防設備士 甲種第4類・乙種第4類・第6類・第7類"],
+                 "ビルメン ビルメンテナンス 4点セット 三種の神器 三冷 3冷 第3種冷凍 二級ボイラー 乙4 乙四 電工 電気工事士 第2種電気工事士 第1種電気工事士 電気主任技術者 第三種電気主任技術者 電験3種 ビル管 建築物環境衛生管理技術者 エネ管 消防設備士 甲4 乙6 乙7"),
+    1610513378: (["管工事施工管理技士 1級・2級", "土木施工管理技士 1級・2級", "建築施工管理技士 1級・2級", "電気工事施工管理技士 1級・2級"],
+                 "施工管理技士補 一次検定 第一次検定 セコカン"),
+    6739159753: (["機械保全技能士 2級・3級", "自主保全士 1級・2級", "QC検定 2級・3級"], "品質管理検定 技能検定"),
+    6753636042: (["丙種化学（液石・特別）", "乙種化学", "乙種機械", "第一種販売主任者", "第二種販売主任者"],
+                 "高圧ガス製造保安責任者 液化石油ガス LPガス 第1種販売 第2種販売"),
+    1604396677: (["介護福祉士", "社会福祉士", "精神保健福祉士"], "ソーシャルワーカー PSW MHSW ふりがな かいご"),
+    6739155015: (["看護師", "准看護師", "保健師", "助産師"], "看護師国家試験 看護学生 かんごし"),
+    6739160234: (["FP技能検定 2級・3級", "社会保険労務士"], "ファイナンシャルプランナー ファイナンシャル・プランニング技能士 FP2級 FP3級 社労士"),
+    6636516410: (["司法試験（短答式）", "司法試験予備試験（短答式）", "弁理士（短答式）"], "弁護士 知的財産 特許"),
+    6739162707: (["行政書士", "司法書士", "土地家屋調査士"], "調査士 測量士"),
+    6444084448: (["賃貸不動産経営管理士", "管理業務主任者", "マンション管理士"], "賃管 管業 マン管"),
+    1609752914: (["1級ボイラー技士", "特級ボイラー技士", "普通ボイラー溶接士", "特別ボイラー溶接士", "ボイラー整備士"], "一級ボイラー"),
+    1609697004: (["第二種冷凍機械責任者", "第一種冷凍機械責任者"], "二冷 2冷 一冷 1冷 第2種冷凍 第1種冷凍 高圧ガス"),
+    1609565225: (["測量士補", "測量士（午前）"], ""),
+    6639586525: (["小型船舶操縦士 1級・2級・特殊", "第二級海上特殊無線技士"], "ボート免許 船舶免許 水上オートバイ ジェットスキー 二級海上特殊無線"),
+    6739161296: (["下水道技術検定 第1種・第2種・第3種", "下水道管理技術認定試験（管路施設）"], "下水道1種 下水道2種 下水道3種"),
+    6739158381: (["大気関係 第1〜4種", "水質関係 第1〜4種", "特定粉じん", "一般粉じん"], "公害防止管理者 大気1種 水質1種 大気4種 水質4種"),
+    1610102828: (["クレーン・デリック運転士（クレーン限定）", "クレーン・デリック運転士（限定なし）"], "天井クレーン"),
+    1609756726: (["エックス線作業主任者", "ガンマ線透過写真撮影作業主任者"], "X線 レントゲン"),
+    1603961995: (["はり師", "きゅう師", "あん摩マッサージ指圧師"], "鍼灸 はりきゅう あんま あマ指"),
+    1608359883: (["理学療法士", "作業療法士"], "PT OT リハビリ"),
+    1608763027: (["臨床工学技士", "第2種ME技術実力検定試験"], "CE ME2種 第2種ME"),
+    6754498244: (["教職教養", "一般教養"], "教員採用試験 教採 先生 教師"),
+    6630366560: (["中学受験の理科", "中学受験の社会"], "小学生 小学理科 小学社会 小3 小4 小5 小6 地理 歴史 公民"),
+    1609064784: (["中学 古文・漢文", "高校 古文単語", "古典文法", "古文常識・文学史", "漢文", "百人一首"], "国語 古典"),
+    1609535902: (["物理", "化学", "生物", "地学", "元素記号・化学式"], "高校理科 周期表 理科"),
+    1604085204: (["慣用句", "ことわざ", "四字熟語", "故事成語", "対義語・類義語", "カタカナ語"], "漢検 国語 語彙"),
+    6748816633: (["暮らしのなぜ", "宇宙・天文", "人体・健康", "生き物", "地球・天気", "化学・物理", "科学の歴史", "テクノロジー"], "雑学 豆知識 理科"),
+    1606464963: (["Windows", "Mac"], "ウィンドウズ マック Excel エクセル パソコン"),
+    # 1つの資格のアプリは、略称と読みだけ
+    1584980966: ([], "宅地建物取引士 宅建試験 たっけん 不動産"),
+    1607538465: ([], "介護支援専門員 ケアマネジャー ケアマネージャー"),
+    6444859963: ([], "登販 医薬品 とうろくはんばいしゃ"),
+    1604045679: ([], "第一種衛生管理者 衛生管理者1種 一種衛生 えいせいかんりしゃ"),
+    1604048354: ([], "第二種衛生管理者 衛生管理者2種 二種衛生 えいせいかんりしゃ"),
+    1607822035: ([], "医学部 国試 CBT"),
+    1608529643: ([], "放射線技師 レントゲン"),
+    1604147404: ([], "検査技師"),
+    1609550063: ([], "栄養士 かんりえいようし"),
+    1606493151: ([], "心理士 こうにんしんりし"),
+    6739161185: ([], "給水 水道"),
+    6636471389: ([], "CPA 企業法 監査論 財務会計論 管理会計論"),
+    1608025690: ([], "日商簿記 簿記3級 簿記2級 仕訳 ぼき"),
+    6739162254: ([], "知財検定 知的財産管理技能検定 知的財産管理技能士 ちざい"),
+    6739162226: ([], "知財検定 知的財産管理技能検定 知的財産管理技能士 ちざい"),
+    1610118902: ([], "移動式クレーン ラフター"),
+}
+
+# 次のバージョンで増える資格： id → (アプリ名に入る言葉, 足す名前, 検索だけの言葉)
+ADDED = {
+    6753636042: ("ガス主任", ["ガス主任技術者 甲種・乙種・丙種"], "都市ガス"),
+    6754498244: ("保育士", ["保育士"], "ほいくし 保育"),
+    1604048354: ("運行管理者", ["第2種衛生管理者", "運行管理者 貨物・旅客"], "運管 うんこうかんりしゃ"),
+    1608025690: ("3級・2級", ["日商簿記3級", "日商簿記2級（商業・工業）", "勘定科目"], ""),
+}
+
+
+def included_of(app):
+    show, hidden = INCLUDED.get(app["trackId"], ([], ""))
+    if app["trackId"] in ADDED:
+        word, more, more_hidden = ADDED[app["trackId"]]
+        if word in app["trackName"]:
+            show, hidden = show + more, hidden + " " + more_hidden
+    return show, hidden
+
+
 def fetch_apps():
     url = f"https://itunes.apple.com/lookup?id={DEVELOPER_ID}&entity=software&country=jp&limit=300"
     with urllib.request.urlopen(url, timeout=30) as r:
@@ -81,10 +159,13 @@ def main():
             name = display_name(a["trackName"])
             icon = a.get("artworkUrl100", "").replace("100x100bb", "120x120bb")
             link = f"https://apps.apple.com/jp/app/id{a['trackId']}"
+            show, hidden = included_of(a)
+            words = " ".join([name] + show + [hidden]).strip()
+            sub = f'<small>{"／".join(f"<i>{html.escape(x)}</i>" for x in show)}</small>' if show else ""
             cards.append(
-                f'<a class="app" href="{link}" data-name="{html.escape(name)}">'
+                f'<a class="app" href="{link}" data-name="{html.escape(name)}" data-words="{html.escape(words)}">'
                 f'<img src="{html.escape(icon)}" alt="" width="56" height="56" loading="lazy">'
-                f'<span class="name">{html.escape(name)}</span>'
+                f'<span class="name">{html.escape(name)}{sub}</span>'
                 f'<span class="get">入手</span></a>')
         sections.append(f'<section id="{key}"><h2>{html.escape(label)}<span>{len(items)}本</span></h2>'
                         f'<div class="grid">{"".join(cards)}</div></section>')
@@ -105,15 +186,24 @@ TEMPLATE = """<!DOCTYPE html>
 <title>パスモンシリーズ</title>
 <meta name="description" content="過去問・単語・教養を、たまごからモンスターを育てながら学べる「パスモン」シリーズのアプリ一覧です。">
 <style>
-:root{--bg:#F3F5FA;--card:#FFFFFF;--border:#DCE3F0;--text:#1C2845;--sub:#5B6785;--accent:#4263EB;--chip:#E7EDFF}
-@media (prefers-color-scheme: dark){:root{--bg:#00071F;--card:#1A2442;--border:#28355E;--text:#FFFFFF;--sub:#A9B4D0;--accent:#6F8BFF;--chip:#1D2D66}}
+:root{--bg:#F3F5FA;--card:#FFFFFF;--border:#DCE3F0;--text:#1C2845;--sub:#5B6785;--accent:#4263EB;--chip:#E7EDFF;--field:#FFFFFF}
+@media (prefers-color-scheme: dark){:root{--bg:#00071F;--card:#1A2442;--border:#28355E;--text:#FFFFFF;--sub:#A9B4D0;--accent:#6F8BFF;--chip:#1D2D66;--field:#24315C}}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--text);font-family:-apple-system,BlinkMacSystemFont,"Hiragino Sans","Hiragino Kaku Gothic ProN",sans-serif;line-height:1.6}
 header{padding:28px 16px 8px;max-width:960px;margin:0 auto}
 h1{font-size:26px;margin:0 0 4px;font-weight:800}
 .lead{color:var(--sub);font-size:14px;margin:0}
 .search{position:sticky;top:0;z-index:2;background:var(--bg);padding:12px 16px;max-width:960px;margin:0 auto}
-.search input{width:100%;font-size:16px;padding:12px 14px;border-radius:14px;border:1px solid var(--border);background:var(--card);color:var(--text)}
+.search label{display:block;font-size:14px;font-weight:800;margin:0 0 6px}
+.box{display:flex;align-items:center;gap:10px;background:var(--field);border:2px solid var(--accent);border-radius:14px;padding:0 6px 0 14px;box-shadow:0 2px 10px rgba(66,99,235,.18)}
+.box:focus-within{box-shadow:0 0 0 4px rgba(66,99,235,.28)}
+.box svg{flex:none;color:var(--accent)}
+.box input{flex:1;min-width:0;font-size:17px;padding:13px 0;border:0;outline:0;background:transparent;color:var(--text);-webkit-appearance:none;appearance:none}
+.box input::-webkit-search-cancel-button{display:none}
+.box input::placeholder{color:var(--sub);opacity:1}
+.box button{flex:none;width:40px;height:40px;border:0;background:transparent;color:var(--sub);cursor:pointer;display:none;align-items:center;justify-content:center}
+.box.on button{display:flex}
+.count{font-size:13px;color:var(--sub);margin:8px 0 0;display:none}
 .chips{display:flex;gap:8px;overflow-x:auto;padding:4px 16px 12px;max-width:960px;margin:0 auto;scrollbar-width:none}
 .chip{flex:none;text-decoration:none;color:var(--text);background:var(--chip);border-radius:999px;padding:6px 12px;font-size:13px;font-weight:700}
 .chip span{margin-left:6px;color:var(--sub);font-weight:600}
@@ -125,6 +215,9 @@ h2 span{font-size:12px;color:var(--sub);font-weight:600}
 .app{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--card);border:1px solid var(--border);border-radius:16px;text-decoration:none;color:var(--text)}
 .app img{border-radius:13px;flex:none;background:var(--border)}
 .name{flex:1;font-size:15px;font-weight:700;min-width:0}
+.name small{display:block;margin-top:3px;font-size:12px;font-weight:500;line-height:1.55;color:var(--sub)}
+.name i{font-style:normal}
+.name i.hit{color:var(--accent);font-weight:800}
 .get{flex:none;font-size:13px;font-weight:800;color:var(--accent);background:var(--chip);border-radius:999px;padding:5px 14px}
 .empty{color:var(--sub);text-align:center;padding:24px 0;display:none}
 footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--sub);font-size:12px}
@@ -133,18 +226,31 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--sub);font-s
 <body>
 <header>
 <h1>パスモンシリーズ</h1>
-<p class="lead">問題を解くほど、たまごからモンスターが育つ学習アプリです。全{{COUNT}}本。気になる資格や科目を探してみてください。</p>
+<p class="lead">問題を解くほど、たまごからモンスターが育つ学習アプリです。全{{COUNT}}本。1本に複数の資格が入ったアプリもあります。</p>
 </header>
-<div class="search"><input id="q" type="search" placeholder="資格名・科目名で探す（例：看護、宅建、英単語）" aria-label="アプリを探す"></div>
+<div class="search">
+<label for="q">アプリを検索</label>
+<div class="box" id="box"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg>
+<input id="q" type="search" placeholder="資格名・科目名を入力" autocomplete="off" enterkeyhint="search">
+<button type="button" id="clear" aria-label="入力を消す"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>
+<p class="count" id="count" role="status"></p>
+</div>
 <nav class="chips">{{CHIPS}}</nav>
 <main>{{SECTIONS}}<p class="empty" id="empty">見つかりませんでした。別の言葉でお試しください。</p></main>
 <footer>App Store の情報をもとに作成（{{UPDATED}}更新）。リンク先は App Store です。<br><a href="terms.html" style="color:inherit">利用規約</a>　／　<a href="privacy.html" style="color:inherit">プライバシーポリシー</a></footer>
 <script>
-const q=document.getElementById('q'),empty=document.getElementById('empty');
-const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\\u3041-\\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60));
-q.addEventListener('input',()=>{const v=norm(q.value.trim());let any=false;
-document.querySelectorAll('section').forEach(sec=>{let n=0;sec.querySelectorAll('.app').forEach(a=>{const hit=!v||norm(a.dataset.name).includes(v);a.style.display=hit?'':'none';if(hit)n++;});sec.style.display=n?'':'none';if(n)any=true;});
-empty.style.display=any?'none':'block';document.querySelector('.chips').style.display=v?'none':'';});
+const $=id=>document.getElementById(id),q=$('q'),empty=$('empty'),count=$('count'),box=$('box');
+// 全角・半角、大文字・小文字、ひらがな・カタカナ、「・」や空白の違いを無視して探す。空白で区切った言葉はすべて含むもの
+const norm=s=>s.normalize('NFKC').toLowerCase().replace(/[\\u3041-\\u3096]/g,c=>String.fromCharCode(c.charCodeAt(0)+0x60)).replace(/[\\s・･()（）]/g,'');
+const apps=[...document.querySelectorAll('.app')].map(el=>({el,parts:el.dataset.words.split(' ').map(norm),all:norm(el.dataset.words),tags:[...el.querySelectorAll('i')].map(t=>[t,norm(t.textContent)])}));
+function search(){const words=q.value.split(/[\\s\\u3000]+/).map(norm).filter(Boolean);let n=0;
+apps.forEach(a=>{const hit=words.every(w=>/^[a-z0-9]{1,2}$/.test(w)?a.parts.some(p=>p.startsWith(w)):a.all.includes(w));a.el.style.display=hit?'':'none';if(hit)n++;
+a.tags.forEach(([t,v])=>t.classList.toggle('hit',words.some(w=>v.includes(w))));});
+document.querySelectorAll('section').forEach(s=>{s.style.display=[...s.querySelectorAll('.app')].some(a=>a.style.display!=='none')?'':'none';});
+const on=words.length>0;box.classList.toggle('on',q.value!=='');empty.style.display=n?'none':'block';document.querySelector('.chips').style.display=on?'none':'';
+count.style.display=on&&n?'block':'none';count.textContent=n+'本見つかりました';}
+q.addEventListener('input',search);$('clear').addEventListener('click',()=>{q.value='';search();q.focus();});
+if(q.value)search();
 </script>
 </body>
 </html>
