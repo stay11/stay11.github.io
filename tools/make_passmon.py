@@ -2,7 +2,7 @@
 """パスモンシリーズの一覧ページ（passmon/index.html）を作る。
 
 App Store の公開情報（iTunes Lookup API）から、開発者のアプリのうち
-「〜のたまご」「パスモン」を含むものだけを集め、分野ごとに並べる。
+「〜のたまご」「パスモン」「ホシタン」を含むものだけを集め、分野ごとに並べる。
 アプリを足したり名前を変えたりしたら、これを実行し直して push するだけでよい。
 
     python3 tools/make_passmon.py
@@ -74,6 +74,14 @@ INCLUDED = {
     1604085204: (["慣用句", "ことわざ", "四字熟語", "故事成語", "対義語・類義語", "カタカナ語"], "漢検 国語 語彙"),
     6748816633: (["暮らしのなぜ", "宇宙・天文", "人体・健康", "生き物", "地球・天気", "化学・物理", "科学の歴史", "テクノロジー"], "雑学 豆知識 理科"),
     1606464963: (["Windows", "Mac"], "ウィンドウズ マック Excel エクセル パソコン"),
+    # 単語アプリのホシタン
+    6796210199: (["学年別 小学〜大学・社会人", "英検 5級〜1級", "TOEIC", "IELTS", "TOEFL"], "ほしたん 英語 英単語 英熟語 中学英語 高校英語 大学受験 トーイック"),
+    1606509100: (["西検 6級〜3級", "DELE A1〜B1相当"], "ほしたん スペイン語検定 スペイン語技能検定"),
+    1606909055: (["ドイツ語（独検5〜2級相当）", "韓国語（ハン検5〜準2級相当）", "中国語（HSK1〜4級相当）", "フランス語（仏検5〜準2級相当）"],
+                 "ほしたん ドイツ語検定 ハングル検定 TOPIK 中検 フランス語検定"),
+    1608742136: (["イタリア語（伊検5〜準2級相当）", "ロシア語（露検4〜2級相当）", "ポルトガル語（ブラジル）"], "ほしたん イタリア語検定 ロシア語検定"),
+    1606589821: (["ベトナム語（ベト検準6〜4級相当）", "インドネシア語（E〜B級相当）", "タイ語（5〜準2級相当）"],
+                 "ほしたん ベトナム語検定 インドネシア語検定 タイ語検定"),
     # 1つの資格のアプリは、略称と読みだけ
     1584980966: ([], "宅地建物取引士 宅建試験 たっけん 不動産"),
     1607538465: ([], "介護支援専門員 ケアマネジャー ケアマネージャー"),
@@ -117,7 +125,12 @@ def fetch_apps():
         data = json.load(r)["results"]
     apps = [a for a in data if a.get("wrapperType") == "software"]
     apps = [a for a in apps if a["trackId"] not in STOPPED]
-    return [a for a in apps if "たまご" in a["trackName"] or "パスモン" in a["trackName"]]
+    return [a for a in apps if any(w in a["trackName"] for w in ("たまご", "パスモン", "ホシタン"))]
+
+
+def is_hoshitan(a) -> bool:
+    """単語アプリのホシタン。語学・単語の先頭に、名前の「ホシタン」を残して並べる"""
+    return "ホシタン" in a["trackName"]
 
 
 def display_name(name: str) -> str:
@@ -144,9 +157,9 @@ def main():
     apps = fetch_apps()
     groups = {key: [] for key, _, _ in CATEGORIES}
     for a in apps:
-        groups[category_of(a["trackName"])].append(a)
+        groups["lang" if is_hoshitan(a) else category_of(a["trackName"])].append(a)
     for g in groups.values():
-        g.sort(key=lambda a: display_name(a["trackName"]))
+        g.sort(key=lambda a: (not is_hoshitan(a), a["trackId"] != 6796210199, display_name(a["trackName"])))
 
     chips, sections = [], []
     for key, label, _ in CATEGORIES:
@@ -184,7 +197,7 @@ TEMPLATE = """<!DOCTYPE html>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>パスモンシリーズ</title>
-<meta name="description" content="過去問・単語・教養を、たまごからモンスターを育てながら学べる「パスモン」シリーズのアプリ一覧です。">
+<meta name="description" content="過去問・単語・教養を、たまごからモンスターを育てながら学べる「パスモン」シリーズと、単語アプリ「ホシタン」の一覧です。">
 <style>
 :root{--bg:#F3F5FA;--card:#FFFFFF;--border:#DCE3F0;--text:#1C2845;--sub:#5B6785;--accent:#4263EB;--chip:#E7EDFF;--field:#FFFFFF}
 @media (prefers-color-scheme: dark){:root{--bg:#00071F;--card:#1A2442;--border:#28355E;--text:#FFFFFF;--sub:#A9B4D0;--accent:#6F8BFF;--chip:#1D2D66;--field:#24315C}}
@@ -226,7 +239,7 @@ footer{max-width:960px;margin:0 auto;padding:0 16px 32px;color:var(--sub);font-s
 <body>
 <header>
 <h1>パスモンシリーズ</h1>
-<p class="lead">問題を解くほど、たまごからモンスターが育つ学習アプリです。全{{COUNT}}本。1本に複数の資格が入ったアプリもあります。</p>
+<p class="lead">問題を解くほど、たまごからモンスターが育つ「パスモン」と、覚えるほど星が増える単語アプリ「ホシタン」。全{{COUNT}}本。1本に複数の資格が入ったアプリもあります。</p>
 </header>
 <div class="search">
 <label for="q">アプリを検索</label>
