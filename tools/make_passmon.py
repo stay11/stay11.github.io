@@ -12,6 +12,8 @@ from datetime import date
 from pathlib import Path
 
 DEVELOPER_ID = 1584980968
+# 配信停止にしたばかりで、App Store の情報からまだ消えていないアプリ（消えたら外してよい）
+STOPPED = {6504126645, 6636545123}   # 浄化槽管理士・浄化槽設備士（2026-12-21）
 OUT = Path(__file__).resolve().parent.parent / "passmon" / "index.html"
 
 # 分野の判定（上から順に見て、最初に当てはまった分野に入れる）
@@ -36,6 +38,7 @@ def fetch_apps():
     with urllib.request.urlopen(url, timeout=30) as r:
         data = json.load(r)["results"]
     apps = [a for a in data if a.get("wrapperType") == "software"]
+    apps = [a for a in apps if a["trackId"] not in STOPPED]
     return [a for a in apps if "たまご" in a["trackName"] or "パスモン" in a["trackName"]]
 
 
