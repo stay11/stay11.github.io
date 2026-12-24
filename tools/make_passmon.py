@@ -117,7 +117,7 @@ ADDED = {
 }
 
 
-# 「勉強のおとも」：資格のアプリではないが、いちばん下に載せる自作アプリ（2026-12-24 利用者の決定）。
+# 「勉強のおとも」：資格のアプリではないが、いちばん上に載せる自作アプリ（2026-12-24 利用者の決定）。
 # id → (アプリ名に入る言葉（この名前になるまで載せない）, 出す名前, 一言, 検索だけの言葉)
 COMPANIONS = {
     6795430807: ("スピードロック", "スピードロック", "勉強中、パスモン以外のアプリを決めた時間だけロック",
@@ -207,7 +207,7 @@ def main():
         for a in companions:
             _, name, note, hidden = COMPANIONS[a["trackId"]]
             cards.append(card(a, name, f"{name} {note} {hidden}", f"<small>{html.escape(note)}</small>"))
-        sections.append(f'<section id="companion"><h2>勉強のおとも</h2><div class="grid">{"".join(cards)}</div></section>')
+        sections.insert(0, f'<section id="companion"><h2>勉強のおとも</h2><div class="grid">{"".join(cards)}</div></section>')
 
     page = TEMPLATE.replace("{{COUNT}}", str(len(apps))) \
                    .replace("{{CHIPS}}", "".join(chips)) \
