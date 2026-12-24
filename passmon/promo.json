@@ -1,0 +1,10 @@
+{
+  "id": "speedlock-1",
+  "enabled": false,
+  "apps": ["all"],
+  "levelUps": 5,
+  "title": "Lv.【n】 おめでとう！",
+  "body": "勉強中、ついスマホを見てしまうことはありませんか？\n「スピードロック」なら、パスモンだけ開けたまま、ほかのアプリを決めた時間だけロックできます。",
+  "button": "App Store で見る",
+  "url": "https://apps.apple.com/jp/app/id6795430807"
+}
