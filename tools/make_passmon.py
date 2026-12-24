@@ -117,6 +117,14 @@ ADDED = {
 }
 
 
+# 「勉強のおとも」：資格のアプリではないが、いちばん下に載せる自作アプリ（2026-12-24 利用者の決定）。
+# id → (アプリ名に入る言葉（この名前になるまで載せない）, 出す名前, 一言, 検索だけの言葉)
+COMPANIONS = {
+    6795430807: ("スピードロック", "スピードロック", "勉強中、パスモン以外のアプリを決めた時間だけロック",
+                 "スマホ制限 アプリ制限 集中 ポモドーロ スクリーンタイム"),
+}
+
+
 def included_of(app):
     show, hidden = INCLUDED.get(app["trackId"], ([], ""))
     if app["trackId"] in ADDED:
@@ -132,7 +140,8 @@ def fetch_apps():
         data = json.load(r)["results"]
     apps = [a for a in data if a.get("wrapperType") == "software"]
     apps = [a for a in apps if a["trackId"] not in STOPPED]
-    return [a for a in apps if any(w in a["trackName"] for w in ("たまご", "パスモン", "ホシタン"))]
+    companions = [a for a in apps if a["trackId"] in COMPANIONS and COMPANIONS[a["trackId"]][0] in a["trackName"]]
+    return [a for a in apps if any(w in a["trackName"] for w in ("たまご", "パスモン", "ホシタン"))], companions
 
 
 def is_hoshitan(a) -> bool:
@@ -160,8 +169,17 @@ def category_of(name: str) -> str:
     return "culture"
 
 
+def card(a, name, words, sub):
+    icon = a.get("artworkUrl100", "").replace("100x100bb", "120x120bb")
+    link = f"https://apps.apple.com/jp/app/id{a['trackId']}"
+    return (f'<a class="app" href="{link}" data-name="{html.escape(name)}" data-words="{html.escape(words)}">'
+            f'<img src="{html.escape(icon)}" alt="" width="56" height="56" loading="lazy">'
+            f'<span class="name">{html.escape(name)}{sub}</span>'
+            f'<span class="get">入手</span></a>')
+
+
 def main():
-    apps = fetch_apps()
+    apps, companions = fetch_apps()
     groups = {key: [] for key, _, _ in CATEGORIES}
     for a in apps:
         groups["lang" if is_hoshitan(a) else category_of(a["trackName"])].append(a)
@@ -177,18 +195,19 @@ def main():
         cards = []
         for a in items:
             name = display_name(a["trackName"])
-            icon = a.get("artworkUrl100", "").replace("100x100bb", "120x120bb")
-            link = f"https://apps.apple.com/jp/app/id{a['trackId']}"
             show, hidden = included_of(a)
             words = " ".join([name] + show + [hidden]).strip()
             sub = f'<small>{"／".join(f"<i>{html.escape(x)}</i>" for x in show)}</small>' if show else ""
-            cards.append(
-                f'<a class="app" href="{link}" data-name="{html.escape(name)}" data-words="{html.escape(words)}">'
-                f'<img src="{html.escape(icon)}" alt="" width="56" height="56" loading="lazy">'
-                f'<span class="name">{html.escape(name)}{sub}</span>'
-                f'<span class="get">入手</span></a>')
+            cards.append(card(a, name, words, sub))
         sections.append(f'<section id="{key}"><h2>{html.escape(label)}<span>{len(items)}本</span></h2>'
                         f'<div class="grid">{"".join(cards)}</div></section>')
+
+    if companions:   # 本数には数えない
+        cards = []
+        for a in companions:
+            _, name, note, hidden = COMPANIONS[a["trackId"]]
+            cards.append(card(a, name, f"{name} {note} {hidden}", f"<small>{html.escape(note)}</small>"))
+        sections.append(f'<section id="companion"><h2>勉強のおとも</h2><div class="grid">{"".join(cards)}</div></section>')
 
     page = TEMPLATE.replace("{{COUNT}}", str(len(apps))) \
                    .replace("{{CHIPS}}", "".join(chips)) \
